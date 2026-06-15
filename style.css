@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg-black: #000000;
+    --bg-dark-card: #0a0a0a;
+    --primary-yellow: #facc15;
+    --primary-yellow-hover: #eab308;
+    --text-light: #ffffff;
+    --text-muted: #737373;
+    --input-bg: rgba(255, 255, 255, 0.05);
+    --input-border: rgba(255, 255, 255, 0.1);
+    --input-focus-border: #facc15;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+body {
+    background-color: var(--bg-black);
+    min-height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+.split-container {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle at center, rgba(250, 204, 21, 0.06) 0%, rgba(0, 0, 0, 0) 65%), var(--bg-black);
+}
+
+.form-side {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+.card {
+    width: 100%;
+    background: var(--bg-dark-card);
+    border: 1.5px solid var(--input-border);
+    padding: 40px;
+    border-radius: 24px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 
+                0 0 40px rgba(250, 204, 21, 0.03);
+    transition: border-color 0.3s ease;
+}
+
+.card:hover {
+    border-color: rgba(250, 204, 21, 0.2);
+}
+
+.card h2 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text-light);
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.card-subtitle {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 32px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #a3a3a3;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-left: 16px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 14px 22px;
+    border: 1.5px solid var(--input-border);
+    border-radius: 9999px;
+    background-color: var(--input-bg);
+    font-size: 0.9rem;
+    color: var(--text-light);
+    transition: all 0.25s ease;
+    outline: none;
+}
+
+input::placeholder {
+    color: #525252;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--input-focus-border);
+    background-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.15);
+}
+
+select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23facc15'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2.5' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+select option {
+    background-color: #0c0c0c;
+    color: var(--text-light);
+}
+
+.error {
+    color: var(--primary-yellow);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-top: -6px;
+    padding-left: 16px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+button[type="submit"] {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary-yellow) 0%, var(--primary-yellow-hover) 100%);
+    color: var(--bg-black);
+    border: none;
+    border-radius: 9999px; 
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    box-shadow: 0 4px 20px rgba(250, 204, 21, 0.15);
+}
+
+button[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(250, 204, 21, 0.35);
+}
+
+button[type="submit"]:active {
+    transform: translateY(0);
+}
+
+.redirect-text {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.redirect-text a {
+    color: var(--primary-yellow);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1.5px solid transparent;
+    padding-bottom: 2px;
+    transition: all 0.2s ease;
+}
+
+.redirect-text a:hover {
+    border-color: var(--primary-yellow);
+}
+
+.divider-container {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px 0;
+    color: #404040;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.divider-container::before,
+.divider-container::after {
+    content: '';
+    flex: 1;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.divider-container:not(:empty)::before { margin-right: .5em; }
+.divider-container:not(:empty)::after { margin-left: .5em; }
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid var(--input-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    background: var(--input-bg);
+    transition: all 0.2s ease;
+}
+
+.social-btn:hover {
+    border-color: var(--primary-yellow);
+    background-color: rgba(250, 204, 21, 0.08);
+    transform: translateY(-1px);
+}
+
+.social-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.form-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    margin-top: 32px;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    text-align: center;
+    width: 100%;
+}
+
+.form-footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.form-footer a:hover {
+    color: var(--primary-yellow);
+}
+
+@media (max-width: 480px) {
+    .form-side {
+        padding: 24px 16px;
+    }
+
+    .card {
+        padding: 30px 20px;
+        border-radius: 16px;
+    }
+
+    .card h2 {
+        font-size: 1.8rem;
+    }
+}
